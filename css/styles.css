@@ -1,0 +1,71 @@
+/* 1. Fondo Degradado Animado (Aurora Suave) */
+.fondo-animado {
+    background: linear-gradient(-45deg, #ffe2ed, #e0f2fe, #fce7f3, #dbeafe);
+    background-size: 400% 400%;
+    animation: moverFondo 15s ease infinite;
+}
+
+@keyframes moverFondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. Luces Navideñas Parpadeantes */
+.guirnalda-luces {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.luz {
+    width: 15px;
+    height: 25px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: parpadear 2s infinite alternate;
+}
+
+.luz:nth-child(odd) { background-color: #fca5a5; box-shadow: 0 0 15px #fca5a5; animation-delay: 0s; }
+.luz:nth-child(even) { background-color: #93c5fd; box-shadow: 0 0 15px #93c5fd; animation-delay: 1s; }
+.luz:nth-child(3n) { background-color: #fde047; box-shadow: 0 0 15px #fde047; animation-delay: 0.5s; }
+.luz:nth-child(4n) { background-color: #86efac; box-shadow: 0 0 15px #86efac; animation-delay: 1.5s; }
+
+@keyframes parpadear {
+    0% { opacity: 0.3; filter: brightness(0.5); }
+    100% { opacity: 1; filter: brightness(1.5); }
+}
+
+/* 3. Adornos Flotantes (Esquinas) */
+.flotar-izq { animation: flotarDecoracion 4s ease-in-out infinite; }
+.flotar-der { animation: flotarDecoracion 5s ease-in-out infinite 1s; }
+
+@keyframes flotarDecoracion {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* 4. Efecto Nieve Mejorado (Profundidad) */
+.copo {
+    position: absolute;
+    top: -10vh;
+    color: white;
+    user-select: none;
+    z-index: 1;
+    animation: caer linear infinite;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes caer {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.1; }
+}
+
+/* 5. Tarjetas */
+.tarjeta-regalo {
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), 0 8px 15px rgba(0, 0, 0, 0.05);
+}
